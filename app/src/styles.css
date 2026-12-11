@@ -113,6 +113,14 @@ select {
   font-size: 0.95rem;
 }
 
+.booking-search {
+  margin-bottom: 12px;
+}
+
+.booking-search input {
+  max-width: 360px;
+}
+
 .booking-list {
   display: flex;
   flex-direction: column;

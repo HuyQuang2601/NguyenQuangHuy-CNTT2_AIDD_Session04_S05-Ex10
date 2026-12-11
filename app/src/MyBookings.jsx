@@ -22,6 +22,7 @@ export default function MyBookings({onBookRoom}) {
   const [editStartTime, setEditStartTime] = useState('');
   const [editEndTime, setEditEndTime] = useState('');
   const [editError, setEditError] = useState('');
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -113,6 +114,11 @@ export default function MyBookings({onBookRoom}) {
     }
   };
 
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleBookings = normalizedQuery
+    ? bookings.filter((booking) => booking.title.toLowerCase().includes(normalizedQuery))
+    : bookings;
+
   if (loading) {
     return <p className="status-text">Đang tải lịch đặt phòng...</p>;
   }
@@ -128,8 +134,21 @@ export default function MyBookings({onBookRoom}) {
           </button>
         </div>
       ) : (
+        <>
+          <div className="booking-search">
+            <input
+              type="search"
+              placeholder="Tìm theo nội dung..."
+              aria-label="Tìm theo nội dung"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </div>
+          {visibleBookings.length === 0 ? (
+            <p className="status-text">Không tìm thấy lịch phù hợp.</p>
+          ) : (
         <div className="booking-list">
-          {bookings.map((booking) => {
+          {visibleBookings.map((booking) => {
             const isEditing = editingId === booking.id;
             const isConfirming = confirmingId === booking.id;
 
@@ -229,6 +248,8 @@ export default function MyBookings({onBookRoom}) {
             );
           })}
         </div>
+          )}
+        </>
       )}
     </section>
   );
